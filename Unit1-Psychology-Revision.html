@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 1 Psychology — Exam Revision</title>
+<style>
+:root{
+  --bg:#0f1226; --bg2:#171a35; --card:#1e2247; --card2:#262a55;
+  --ink:#eef0ff; --muted:#a6abd9; --line:#33386b;
+  --accent:#7c8cff; --accent2:#5ad1c4; --good:#46d18a; --bad:#ff6b8a;
+  --warn:#ffc56b; --shadow:0 8px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(160deg,var(--bg),#0b0d1d 60%); color:var(--ink);
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent2)}
+/* layout */
+header.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
+  background:rgba(15,18,38,.85); border-bottom:1px solid var(--line);
+}
+.top-inner{max-width:1100px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.brand{font-weight:800; letter-spacing:.3px; font-size:1.05rem}
+.brand small{display:block; font-weight:500; color:var(--muted); font-size:.72rem; letter-spacing:.5px}
+.countdown{margin-left:auto; background:var(--card); border:1px solid var(--line); padding:6px 12px; border-radius:999px; font-size:.82rem; color:var(--warn); font-weight:600}
+nav.tabs{display:flex; gap:6px; flex-wrap:wrap; max-width:1100px; margin:0 auto; padding:0 18px 12px}
+nav.tabs button{
+  background:transparent; color:var(--muted); border:1px solid transparent;
+  padding:8px 14px; border-radius:10px; cursor:pointer; font-size:.9rem; font-weight:600;
+  transition:.15s;
+}
+nav.tabs button:hover{color:var(--ink); background:var(--card)}
+nav.tabs button.active{color:#fff; background:var(--accent); border-color:var(--accent)}
+main{max-width:1100px; margin:0 auto; padding:24px 18px 80px}
+section.view{display:none; animation:fade .25s ease}
+section.view.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+h1{font-size:1.7rem; margin:.2em 0 .1em}
+h2{font-size:1.25rem; margin:1.6em 0 .5em; color:#fff}
+h3{font-size:1.02rem; margin:1.2em 0 .3em; color:var(--accent2)}
+p.lead{color:var(--muted); margin-top:0}
+/* cards */
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0; box-shadow:var(--shadow)}
+.grid{display:grid; gap:14px}
+@media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.pill{display:inline-block; font-size:.7rem; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:.4px; text-transform:uppercase}
+.pill.bio{background:#2a3b5e;color:#9ec5ff}
+.pill.psy{background:#3a2a5e;color:#c7a0ff}
+.pill.soc{background:#2a5e4a;color:#8af0c8}
+.pill.skill{background:#5e4a2a;color:#ffd79e}
+ul.tick{list-style:none; padding-left:0; margin:.4em 0}
+ul.tick li{padding:6px 0 6px 28px; position:relative; border-bottom:1px dashed var(--line)}
+ul.tick li:last-child{border-bottom:none}
+ul.tick li::before{content:"✓"; position:absolute; left:4px; color:var(--accent2); font-weight:800}
+.note{font-size:.95rem}
+.note b,.note strong{color:#fff}
+.kw{color:var(--accent2); font-weight:600}
+table.def{width:100%; border-collapse:collapse; margin:.5em 0; font-size:.92rem}
+table.def th,table.def td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+table.def th{background:var(--card2); color:#fff}
+/* hero stats */
+.hero{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin:18px 0}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center}
+.stat .n{font-size:1.8rem; font-weight:800; color:var(--accent)}
+.stat .l{font-size:.8rem; color:var(--muted)}
+/* quiz */
+.quiz-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px}
+.progress{flex:1; height:10px; background:var(--bg2); border-radius:999px; overflow:hidden; min-width:140px; border:1px solid var(--line)}
+.progress>i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .3s}
+.score{font-weight:700}
+.q-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:var(--shadow)}
+.q-meta{font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px}
+.q-text{font-size:1.08rem; font-weight:600; margin-bottom:14px}
+.q-scenario{background:var(--bg2); border-left:3px solid var(--accent); padding:10px 14px; border-radius:8px; font-size:.92rem; color:var(--muted); margin-bottom:14px; font-style:italic}
+.opts{display:grid; gap:10px}
+.opt{display:flex; gap:12px; align-items:flex-start; text-align:left; padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:var(--bg2); cursor:pointer; color:var(--ink); font-size:.96rem; transition:.12s; width:100%; font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--accent); background:var(--card2)}
+.opt .letter{flex:0 0 26px; height:26px; border-radius:50%; background:var(--card2); display:grid; place-items:center; font-weight:700; font-size:.85rem; border:1px solid var(--line)}
+.opt.correct{border-color:var(--good); background:rgba(70,209,138,.13)}
+.opt.correct .letter{background:var(--good); color:#05281a; border-color:var(--good)}
+.opt.wrong{border-color:var(--bad); background:rgba(255,107,138,.12)}
+.opt.wrong .letter{background:var(--bad); color:#3a0010; border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.explain{margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(124,140,255,.1); border:1px solid var(--accent); font-size:.92rem; display:none}
+.explain.show{display:block}
+.explain b{color:var(--accent2)}
+.q-nav{display:flex; justify-content:space-between; gap:10px; margin-top:16px}
+.btn{background:var(--accent); color:#fff; border:none; padding:11px 20px; border-radius:10px; font-weight:700; cursor:pointer; font-size:.92rem; transition:.15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--card2); color:var(--ink); border:1px solid var(--line)}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.q-jump{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px}
+.q-jump button{width:34px; height:34px; border-radius:8px; border:1px solid var(--line); background:var(--bg2); color:var(--muted); font-size:.8rem; cursor:pointer; font-weight:600}
+.q-jump button.done{background:var(--card2); color:var(--ink)}
+.q-jump button.cur{border-color:var(--accent); color:#fff}
+.q-jump button.ok{border-color:var(--good)}
+.q-jump button.no{border-color:var(--bad)}
+/* short answer flashcards */
+.sa{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:14px 0; box-shadow:var(--shadow)}
+.sa .marks{float:right; background:var(--card2); border:1px solid var(--line); padding:3px 10px; border-radius:999px; font-size:.78rem; font-weight:700; color:var(--warn)}
+.sa .qtitle{font-weight:700; color:#fff; margin-bottom:6px}
+.sa .prompt{font-size:1rem; margin:.3em 0 .6em}
+.sa .reveal-btn{font-size:.85rem; padding:7px 14px}
+.sa .answer{display:none; margin-top:12px; padding:14px 16px; background:rgba(90,209,196,.08); border:1px solid var(--accent2); border-radius:10px}
+.sa .answer.show{display:block}
+.sa .answer h4{margin:.2em 0 .4em; font-size:.85rem; text-transform:uppercase; letter-spacing:.5px; color:var(--accent2)}
+.sa .answer .crit{font-size:.85rem; color:var(--muted); margin-top:10px; border-top:1px dashed var(--line); padding-top:8px}
+.sa .answer .crit li{margin:3px 0}
+/* glossary */
+.search{width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:1rem; margin-bottom:8px}
+.search::placeholder{color:var(--muted)}
+.gloss-item{padding:12px 0; border-bottom:1px solid var(--line)}
+.gloss-item .term{font-weight:700; color:var(--accent2)}
+.muted{color:var(--muted)}
+.callout{border-left:4px solid var(--warn); background:rgba(255,197,107,.08); padding:12px 16px; border-radius:8px; margin:14px 0}
+footer{text-align:center; color:var(--muted); font-size:.8rem; padding:30px 0}
+.toggle-all{font-size:.82rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">Unit 1 Psychology<small>VCE Exam Revision Hub</small></div>
+    <div class="countdown" id="countdown">Exam soon</div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-view="home" class="active">Overview</button>
+    <button data-view="notes">Revision Notes</button>
+    <button data-view="quiz">MC Quiz (50)</button>
+    <button data-view="short">Short Answer</button>
+    <button data-view="glossary">Key Terms</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="home">
+  <h1>Your 2-day revision plan</h1>
+  <p class="lead">Everything from your 2024 Unit 1 exam + revision checklist, built into one place. Work through the notes, test yourself on all 50 multiple-choice questions, then drill the short-answer model responses.</p>
+
+  <div class="hero">
+    <div class="stat"><div class="n">50</div><div class="l">MC questions</div></div>
+    <div class="stat"><div class="n">15</div><div class="l">Short-answer Qs</div></div>
+    <div class="stat"><div class="n">120</div><div class="l">Total marks</div></div>
+    <div class="stat"><div class="n">135</div><div class="l">Minutes (15 read + 120 write)</div></div>
+  </div>
+
+  <div class="callout">
+    <b>Exam logistics:</b> Reading time 15 min, writing time 120 min. No calculator. Allowed: pens, pencils, highlighters, erasers, sharpeners, rulers. Section A = 50 MC (1 mark each). Section B = 14 short-answer questions (70 marks).
+  </div>
+
+  <h2>Suggested 2-day schedule</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Day 1 — Learn &amp; recall</h3>
+      <ul class="tick">
+        <li>Read all <b>Revision Notes</b> (≈45 min). Highlight anything unfamiliar.</li>
+        <li>Do the <b>MC Quiz</b> once, no notes. Note which topics you missed.</li>
+        <li>Re-read notes for any topic you scored poorly on.</li>
+        <li>Skim the <b>Key Terms</b> glossary before bed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Day 2 — Apply &amp; polish</h3>
+      <ul class="tick">
+        <li>Work every <b>Short Answer</b> question on paper, then reveal the model answer.</li>
+        <li>Re-take the MC Quiz — aim for 45+/50.</li>
+        <li>Drill the science-skills checklist (variables, hypotheses, validity, ethics).</li>
+        <li>Final glossary pass. Sleep well — recall beats cramming.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>What the exam covers (Study Design key knowledge)</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Role of the brain</h3>
+      <ul class="tick">
+        <li>Changing approaches to understanding the brain over time</li>
+        <li>Roles of hindbrain, midbrain, forebrain (incl. cerebral cortex)</li>
+      </ul>
+      <h3>Brain plasticity &amp; injury</h3>
+      <ul class="tick">
+        <li>Capacity of the brain to change; factors influencing neuroplasticity</li>
+        <li>Impact of acquired brain injury (ABI) on bio/psych/social functioning</li>
+        <li>Contemporary research — CTE as emerging research</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Complexity of psychological development</h3>
+      <ul class="tick">
+        <li>Heredity × environment interaction</li>
+        <li>Biopsychosocial approach</li>
+        <li>Emotional, cognitive &amp; social development across the lifespan</li>
+        <li>Sensitive &amp; critical periods</li>
+      </ul>
+      <h3>Defining &amp; supporting development</h3>
+      <ul class="tick">
+        <li>Criteria for typical/atypical behaviour</li>
+        <li>Normality, neurotypicality, neurodiversity</li>
+        <li>Mental health workers, psychologists, psychiatrists</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section class="view" id="notes">
+  <h1>Revision Notes</h1>
+  <p class="lead">Condensed coverage of every key-knowledge dot point, written to match how the exam asks about them.</p>
+
+  <h2>1. Role of the brain in mental processes &amp; behaviour</h2>
+  <div class="card note">
+    <h3>Changing approaches over time</h3>
+    <table class="def">
+      <tr><th>Approach</th><th>What it is</th></tr>
+      <tr><td><span class="kw">Mind–body problem</span></td><td>The question of whether the mind and body are distinct separate entities, or one and the same thing.</td></tr>
+      <tr><td><span class="kw">Phrenology</span></td><td>Studying the relationship between the skull's surface features (bumps) and a person's personality and behavioural characteristics. Discredited, but introduced localisation of function.</td></tr>
+      <tr><td><span class="kw">Brain ablation</span></td><td>Surgical removal, destruction or cutting of brain tissue (often in animals). Let researchers <b>infer the function</b> of structures by observing what was lost.</td></tr>
+      <tr><td><span class="kw">Brain lesioning</span></td><td>Damaging/destroying brain tissue to study the resulting change in functioning.</td></tr>
+      <tr><td><span class="kw">Split-brain / electrical stimulation</span></td><td>Stimulating areas to map function; cutting the corpus callosum to study hemispheres.</td></tr>
+    </table>
+    <p class="muted">Exam tip: ablation experiments were <b>not</b> non-invasive and <b>not</b> harm-free — their value was enabling <i>inferences about structure function</i>.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Hindbrain · Midbrain · Forebrain</h3>
+    <table class="def">
+      <tr><th>Region</th><th>Structures</th><th>Roles</th></tr>
+      <tr><td><span class="kw">Hindbrain</span></td><td>Cerebellum, medulla, pons (+ reticular formation spans hind/mid)</td><td><b>Cerebellum:</b> coordinates smooth voluntary movement, balance, posture. <b>Medulla:</b> vital autonomic functions — breathing, heartbeat. <b>Pons:</b> sleep, breathing, relays signals between hindbrain &amp; cerebral cortex.</td></tr>
+      <tr><td><span class="kw">Midbrain</span></td><td>Reticular formation, substantia nigra</td><td>Arousal, alertness, sleep/wake, processing &amp; relaying sensory + motor info; voluntary movement.</td></tr>
+      <tr><td><span class="kw">Forebrain</span></td><td>Cerebrum (cerebral cortex), thalamus, hypothalamus</td><td><b>Thalamus:</b> filters &amp; relays sensory info (except smell). <b>Hypothalamus:</b> regulates release of hormones, hunger, thirst, body temp. <b>Cerebral cortex:</b> higher-order mental processes.</td></tr>
+    </table>
+    <h3>The four lobes &amp; primary cortices</h3>
+    <table class="def">
+      <tr><th>Lobe</th><th>Primary cortex</th><th>Function</th></tr>
+      <tr><td><span class="kw">Frontal</span></td><td>Primary motor cortex; prefrontal cortex</td><td>Voluntary movement; planning, decision-making, reasoning, personality, impulse control, executive function.</td></tr>
+      <tr><td><span class="kw">Parietal</span></td><td>Primary somatosensory cortex</td><td>Processes touch, temperature, pressure, pain from skin receptors; spatial awareness.</td></tr>
+      <tr><td><span class="kw">Temporal</span></td><td>Primary auditory cortex</td><td>Hearing, language, <b>memory</b> processing.</td></tr>
+      <tr><td><span class="kw">Occipital</span></td><td>Primary visual cortex</td><td>Processing visual information.</td></tr>
+    </table>
+    <div class="callout">
+      <b>Contralateral rule:</b> each hemisphere controls/receives from the <i>opposite</i> side of the body. Left hand → <b>right</b> frontal lobe (motor). Right leg sensation → <b>left</b> parietal lobe (somatosensory). The <span class="kw">corpus callosum</span> connects the two hemispheres.
+    </div>
+  </div>
+
+  <h2>2. Brain plasticity &amp; brain injury</h2>
+  <div class="card note">
+    <h3>Neuroplasticity — the brain's ability to change</h3>
+    <table class="def">
+      <tr><th>Type</th><th>Definition</th></tr>
+      <tr><td><span class="kw">Developmental plasticity</span></td><td>Changes that occur in response to <b>ageing and maturation</b> (greatest in childhood). Why children learn skills faster — e.g. Julie learning piano young.</td></tr>
+      <tr><td><span class="kw">Adaptive plasticity</span></td><td>The brain's ability to <b>restore functioning after injury</b> or in response to experience.</td></tr>
+    </table>
+    <h3>Processes</h3>
+    <ul class="tick">
+      <li><b>Synaptic pruning</b> — eliminating weak/unused synaptic connections to make the brain more efficient (frees space to strengthen used synapses). Explains "use it or lose it" (Sheryl forgetting piano).</li>
+      <li><b>Sprouting</b> — undamaged neurons growing new branches (dendrites/axon terminals) to form new connections.</li>
+      <li><b>Rerouting</b> — a neuron forms a new connection with another <i>undamaged</i> neuron, bypassing damage (a key adaptive-plasticity process in recovery).</li>
+      <li><b>Myelination</b> — formation of the myelin sheath, speeding neural transmission.</li>
+      <li><b>Long-term potentiation / depression</b> — strengthening / weakening of synaptic connections with use/disuse.</li>
+    </ul>
+    <p class="muted">Children have <b>more</b> plasticity than adults — a child after a hemispherectomy can regain function adults could not.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Acquired Brain Injury (ABI)</h3>
+    <p>Any damage to the brain occurring <b>after birth</b> (not hereditary/congenital). Impacts can be:</p>
+    <table class="def">
+      <tr><th>Functioning</th><th>Examples of impairment</th></tr>
+      <tr><td><span class="pill bio">Biological</span></td><td>Changes in behaviour, organ/cellular/neuronal function, motor skills, balance, coordination, fatigue, seizures.</td></tr>
+      <tr><td><span class="pill psy">Psychological</span></td><td>Memory loss, difficulty concentrating, impaired reasoning, mood/personality change, depression.</td></tr>
+      <tr><td><span class="pill soc">Social</span></td><td>Difficulty maintaining relationships, communication problems, withdrawal, inappropriate social behaviour.</td></tr>
+    </table>
+    <p><b>Stroke</b> = a sudden interruption of blood supply to the brain, leading to cell damage. (Compare to TBI = injury from an external force.)</p>
+  </div>
+
+  <div class="card note">
+    <h3>Chronic Traumatic Encephalopathy (CTE)</h3>
+    <ul class="tick">
+      <li>Progressive &amp; <b>fatal</b> neurodegenerative brain disease.</li>
+      <li>Caused by <b>repeated</b> head injuries / concussions (e.g. contact sports — AFL, rugby, boxing). A single head knock is very unlikely to cause CTE.</li>
+      <li>Linked to a build-up of <b>tau protein</b> and <b>atrophy (shrinking) of the brain</b>.</li>
+      <li>Currently only confirmed via <b>post-mortem</b> examination — emerging research area.</li>
+    </ul>
+    <table class="def">
+      <tr><th>Biological</th><th>Psychological</th><th>Social</th></tr>
+      <tr><td>Difficulty with balance, motor problems, brain atrophy</td><td>Memory loss, difficulty thinking, impulsivity, mood swings</td><td>Difficulty controlling impulsive/erratic behaviour, relationship breakdown</td></tr>
+    </table>
+  </div>
+
+  <div class="card note">
+    <h3>Neuroimaging techniques</h3>
+    <table class="def">
+      <tr><th>Technique</th><th>What it shows</th></tr>
+      <tr><td><span class="kw">CT</span> (Computerised Tomography)</td><td>Uses X-rays to produce images of brain <b>structure</b>.</td></tr>
+      <tr><td><span class="kw">MRI</span></td><td>Uses strong magnetic fields &amp; radio waves for detailed 2D/3D images of <b>structure</b>.</td></tr>
+      <tr><td><span class="kw">fMRI</span></td><td>Captures <b>function</b> — real-time images of blood-flow/activity. Best for "how does this affect brain function".</td></tr>
+      <tr><td><span class="kw">PET</span></td><td>Coloured images of <b>functional</b> activity by tracing a radioactive tracer.</td></tr>
+    </table>
+    <p class="muted">How neuroimaging advanced understanding: detailed images of structure/function; study of <b>living humans</b> (not just animals); non-invasive; can track brain changes over time.</p>
+  </div>
+
+  <h2>3. Complexity of psychological development</h2>
+  <div class="card note">
+    <h3>Heredity &amp; environment (nature &amp; nurture)</h3>
+    <p><b>Heredity (nature):</b> genetic transmission of characteristics from parents — e.g. genes, hormones, gender, predisposition to ADHD. <b>Environment (nurture):</b> all experiences/learning from surroundings — e.g. education, training, diet, relationships.</p>
+    <p>They <b>interact</b> — e.g. genes give artistic potential, environment (lessons/practice) develops it. A genetic <b>predisposition</b> (Candice &amp; ADHD) raises likelihood but doesn't guarantee a trait.</p>
+    <p class="muted"><b>Twin studies:</b> identical twins reared apart share genes but not environment, so <b>similarities</b> between them point to <b>genetic</b> influence.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Biopsychosocial model</h3>
+    <p>A <b>holistic</b> approach: wellbeing &amp; development result from the <b>interaction</b> of three factors.</p>
+    <table class="def">
+      <tr><th><span class="pill bio">Biological</span></th><th><span class="pill psy">Psychological</span></th><th><span class="pill soc">Social</span></th></tr>
+      <tr><td>Genes, brain chemistry, sleep, diet, exercise, illness, medication</td><td>Thoughts, emotions, beliefs, coping strategies, attitudes, learning</td><td>Relationships, support from family/friends, culture, stigma, education</td></tr>
+    </table>
+    <p class="muted">When asked to "outline how the biopsychosocial model explains X", state it's holistic / all three interact, then identify a bio, psych and social factor from the scenario.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Domains of development across the lifespan</h3>
+    <ul class="tick">
+      <li><b>Emotional development</b> — changes in how we experience, express &amp; regulate emotions (e.g. attachment).</li>
+      <li><b>Cognitive development</b> — changes in mental processes: thinking, memory, attention, problem-solving (e.g. Piaget).</li>
+      <li><b>Social development</b> — changes in how we relate &amp; interact with others.</li>
+    </ul>
+    <h3>Piaget's stages of cognitive development</h3>
+    <table class="def">
+      <tr><th>Stage</th><th>Age</th><th>Key features / accomplishments</th></tr>
+      <tr><td>Sensorimotor</td><td>0–2</td><td>Learning through senses/movement; <b>object permanence</b>.</td></tr>
+      <tr><td>Preoperational</td><td>2–7</td><td><b>Egocentrism</b> (can't take another's view), <b>animism</b>; lacks conservation.</td></tr>
+      <tr><td>Concrete operational</td><td>7–12</td><td><b>Conservation</b> (quantity stays same despite shape change), <b>reversibility</b>, logical thought about concrete objects.</td></tr>
+      <tr><td>Formal operational</td><td>12+</td><td><b>Abstract thought</b>, hypothetical &amp; logical reasoning.</td></tr>
+    </table>
+    <p class="muted">Order mnemonic: <b>S</b>ome <b>P</b>eople <b>C</b>an <b>F</b>ly. Conservation begins in <b>concrete operational</b> (~7–8 yrs).</p>
+    <h3>Ainsworth's attachment styles (Strange Situation)</h3>
+    <table class="def">
+      <tr><th>Style</th><th>Behaviour</th></tr>
+      <tr><td><span class="kw">Secure</span></td><td>Explores happily with caregiver present, mild distress when they leave, easily comforted &amp; happy on return.</td></tr>
+      <tr><td><span class="kw">Insecure avoidant</span></td><td>Indifferent to caregiver leaving/returning; avoids/reluctant for contact; little distress.</td></tr>
+      <tr><td><span class="kw">Insecure anxious (resistant)</span></td><td>Very distressed when caregiver leaves, but <b>rejects/cannot be comforted</b> on return.</td></tr>
+      <tr><td><span class="kw">Disorganised</span></td><td>Confused, contradictory behaviour; no consistent strategy.</td></tr>
+    </table>
+    <p class="muted">Attachment relates to <b>emotional</b> development.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Sensitive &amp; critical periods</h3>
+    <table class="def">
+      <tr><th>Period</th><th>Definition</th></tr>
+      <tr><td><span class="kw">Sensitive period</span></td><td>An <b>optimal</b> window when a skill is learnt most easily/quickly — but it can still be learnt later (just harder), e.g. learning an instrument or language.</td></tr>
+      <tr><td><span class="kw">Critical period</span></td><td>A <b>narrow, rigid</b> window in which a skill <b>must</b> be learnt — miss it and the skill may <b>never</b> develop, e.g. the songbird that never heard its species' song.</td></tr>
+    </table>
+  </div>
+
+  <h2>4. Defining &amp; supporting psychological development</h2>
+  <div class="card note">
+    <h3>Criteria for typical vs atypical behaviour</h3>
+    <table class="def">
+      <tr><th>Criterion</th><th>Behaviour is atypical if…</th></tr>
+      <tr><td><span class="kw">Statistical rarity</span></td><td>It lies outside the normal statistical range (rare compared to most people) — e.g. waking at 2am when most adults sleep through.</td></tr>
+      <tr><td><span class="kw">Social norms</span></td><td>It violates the unwritten rules a society/culture expects.</td></tr>
+      <tr><td><span class="kw">Personal distress</span></td><td>It causes the individual aversive emotional distress — e.g. Jason's anxiety about sleep.</td></tr>
+      <tr><td><span class="kw">Maladaptive behaviour</span></td><td>It impairs the person's ability to meet the changing demands of everyday life / function effectively.</td></tr>
+      <tr><td><span class="kw">Cultural perspectives</span></td><td>Behaviour normal in one culture may be atypical in another — judgements depend on cultural context.</td></tr>
+    </table>
+    <p class="muted"><b>Limitations:</b> hard to objectively quantify (subjective/opinion-based); behaviour may be situation-dependent; criteria can conflict; cultural bias.</p>
+    <h3>Adaptive vs maladaptive</h3>
+    <p><b>Adaptive:</b> behaviour that lets a person adjust appropriately &amp; function effectively (e.g. seeking help, exercising). <b>Maladaptive:</b> behaviour that <i>inhibits</i> adjusting/functioning effectively (e.g. withdrawing from friends, suppressing emotions). A comparison is required for full marks.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Normality, neurotypicality &amp; neurodiversity</h3>
+    <ul class="tick">
+      <li><b>Neurotypical</b> — thinking/behaving in ways considered standard/expected for most people.</li>
+      <li><b>Neurodiversity</b> — recognition &amp; <b>acceptance</b> of natural variation in neurological development &amp; functioning within and between groups. Conditions like ADHD &amp; autism are seen as <b>normal variations of the human genome</b>, not deficits.</li>
+    </ul>
+    <h3>Pros &amp; cons of labelling/diagnosis</h3>
+    <p><b>Benefits:</b> access to treatment/support, better communication with professionals, self-understanding. <b>Disadvantages:</b> stigma; a label may negatively influence the person's own thoughts/feelings/behaviour (self-fulfilling); may be misunderstood.</p>
+  </div>
+
+  <div class="card note">
+    <h3>Who supports psychological development?</h3>
+    <table class="def">
+      <tr><th>Role</th><th>What they do</th></tr>
+      <tr><td><span class="kw">Psychologist</span></td><td>Assesses, diagnoses &amp; treats with <b>talk therapy/counselling</b>. <b>Cannot</b> prescribe medication.</td></tr>
+      <tr><td><span class="kw">Psychiatrist</span></td><td>Medical doctor — diagnoses &amp; treats, and is the <b>only one who can prescribe medication</b>.</td></tr>
+      <tr><td><span class="kw">Mental health worker</span></td><td>Provides practical/community support, helps manage daily activities &amp; connect to services; does not diagnose or do formal therapy.</td></tr>
+      <tr><td><span class="kw">Organisations</span></td><td>e.g. headspace, Beyond Blue — provide resources, awareness &amp; culturally responsive support.</td></tr>
+    </table>
+  </div>
+
+  <h2>5. Key science skills</h2>
+  <div class="card note">
+    <h3>Variables &amp; hypotheses</h3>
+    <ul class="tick">
+      <li><b>Independent variable (IV)</b> — what the researcher <b>manipulates</b>. <b>Dependent variable (DV)</b> — what is <b>measured</b>.</li>
+      <li><b>Operationalisation</b> — defining variables in terms of how they're manipulated/measured (e.g. "exercise" → 5 min jogging; "memory" → number of words recalled).</li>
+      <li><b>Extraneous/confounding variables</b> — unwanted variables that affect the DV; must be controlled.</li>
+      <li><b>Hypothesis</b> — a testable prediction. Good format: <i>population + both IV conditions + direction of effect on the DV</i>.</li>
+    </ul>
+    <h3>Sampling &amp; allocation</h3>
+    <table class="def">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Random sampling</td><td>Every member of the population has an equal chance of being selected (improves representativeness).</td></tr>
+      <tr><td>Convenience sampling</td><td>Using readily available participants (e.g. responding to an ad) — biased, less representative.</td></tr>
+      <tr><td>Random allocation</td><td>Randomly assigning selected participants to control/experimental groups (e.g. drawing names) — evens out participant differences.</td></tr>
+    </table>
+    <p class="muted">Representativeness needs both an adequate <b>sample size</b> and an unbiased <b>sampling method</b>. A small (n=12) convenience sample is not representative.</p>
+    <h3>Experimental designs</h3>
+    <ul class="tick">
+      <li><b>Between-subjects</b> — different participants in each condition (each does only one).</li>
+      <li><b>Within-subjects</b> — same participants do all conditions.</li>
+      <li><b>Mixed design</b> — combines both.</li>
+    </ul>
+    <h3>Validity, reliability &amp; results quality</h3>
+    <table class="def">
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Internal validity</td><td>The study measured what it intended to (no confounds) — e.g. a pre-test would strengthen it.</td></tr>
+      <tr><td>External validity</td><td>Results generalise beyond the study (needs a representative sample).</td></tr>
+      <tr><td>Repeatability</td><td>Same results when repeated under the <b>same</b> conditions by the same researcher.</td></tr>
+      <tr><td>Reproducibility</td><td>Same results when repeated under <b>different</b> conditions / by others.</td></tr>
+    </table>
+    <h3>Data types</h3>
+    <p><b>Quantitative</b> (numerical, e.g. number/percentage of words) vs <b>qualitative</b> (descriptions). <b>Objective</b> (measured, not opinion) vs <b>subjective</b> (based on personal opinion). MRI volume measurements = quantitative + objective.</p>
+    <h3>Ethics in research</h3>
+    <table class="def">
+      <tr><th>Concept</th><th>Meaning</th></tr>
+      <tr><td><span class="kw">Beneficence</span></td><td>Maximising benefits while minimising risks/harms of the research.</td></tr>
+      <tr><td><span class="kw">Non-maleficence</span></td><td>Avoiding causing harm; harm must not outweigh benefits.</td></tr>
+      <tr><td><span class="kw">Integrity</span></td><td>Honest searching for &amp; reporting of knowledge — e.g. <b>not</b> falsifying data.</td></tr>
+      <tr><td><span class="kw">Justice</span></td><td>Fair, non-discriminatory treatment &amp; equal distribution of benefits/burdens.</td></tr>
+      <tr><td><span class="kw">Respect</span></td><td>Considering participants' welfare, beliefs, rights &amp; autonomy.</td></tr>
+    </table>
+    <p class="muted"><b>Informed consent:</b> participants are told the nature, purpose &amp; risks of the study, then give <b>written</b> consent.</p>
+    <h3>Graphing conventions</h3>
+    <ul class="tick">
+      <li>Use a <b>bar chart</b> for categorical IV (e.g. condition).</li>
+      <li>IV on the <b>x-axis</b>, DV on the <b>y-axis</b>; both axes labelled (with units) + a title.</li>
+      <li>Appropriate, even scale starting at 0.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="quiz">
+  <h1>Multiple-Choice Quiz</h1>
+  <p class="lead">All 50 questions from the 2024 exam. Pick an answer to see instant feedback &amp; the examiner's explanation.</p>
+  <div class="quiz-head">
+    <div class="progress"><i id="qprog"></i></div>
+    <div class="score">Score: <span id="qscore">0</span> / <span id="qtotal">50</span></div>
+    <button class="btn ghost" id="resetQuiz">Reset</button>
+  </div>
+  <div id="quizMount"></div>
+  <div class="q-nav">
+    <button class="btn ghost" id="prevQ">‹ Previous</button>
+    <button class="btn" id="nextQ">Next ›</button>
+  </div>
+  <div class="q-jump" id="qjump"></div>
+</section>
+
+<!-- ============ SHORT ANSWER ============ -->
+<section class="view" id="short">
+  <h1>Short-Answer Practice</h1>
+  <p class="lead">Section B, 70 marks. Attempt each on paper first, then reveal the model answer &amp; marking criteria. <button class="btn ghost toggle-all" id="toggleAll">Reveal / hide all</button></p>
+  <div id="saMount"></div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section class="view" id="glossary">
+  <h1>Key Terms</h1>
+  <p class="lead">Quick-reference definitions. Type to filter.</p>
+  <input class="search" id="glossSearch" placeholder="Search terms… (e.g. cerebellum, plasticity, beneficence)" />
+  <div class="card" id="glossMount"></div>
+</section>
+
+<footer>Built from your 2024 Unit 1 Psychology exam, answer guide &amp; revision checklist. Good luck! 🍀</footer>
+</main>
+
+<script>
+// ===== Multiple choice data =====
+// answer index: 0=A,1=B,2=C,3=D
+const QUESTIONS = [
+  {n:1, topic:"Heredity & environment", t:"Which of the following is an example of a factor relating to nurture that can influence an individual's psychological development?",
+   o:["Genetics","Gender","Hormones","Education"], a:3,
+   e:"Education is the only factor due to the environment, and hence nurture. Genetics, gender and hormones are hereditary (nature)."},
+  {n:2, topic:"Twin studies", t:"Which of the following explains the findings in studies of twins reared apart?",
+   o:["Similarities observed in identical twins are due to genetic influences","Similarities observed in identical twins are due to environmental influences","Differences observed in identical twins are due to genetic influences","Differences observed in identical twins are neither genetic nor environmental"], a:0,
+   e:"Identical twins reared apart share genetics but different environments, so similarities point to genetic influence."},
+  {n:3, topic:"Research methods", s:"A researcher investigates how time spent learning a musical instrument relates to a person's IQ.", t:"The most appropriate investigation methodology to examine this relationship is:",
+   o:["fieldwork","controlled experiment","correlational study","classification and identification"], a:2,
+   e:"A correlational study shows a relationship exists between variables but not direction/causation."},
+  {n:4, topic:"Biopsychosocial", t:"During psychological development, learning to play an instrument can be considered to be a:",
+   o:["biological factor","psychological factor","social factor","both a biological and psychological factor"], a:2,
+   e:"Learning an instrument is an interaction with the environment (a social factor); biological & psychological factors originate from within the individual."},
+  {n:5, topic:"Cognitive development", t:"Which is an example of how playing a musical instrument can influence cognitive development?",
+   o:["Creating music facilitates expression of complex emotions","Learning from a teacher fosters interpersonal skills","Collaborative musical activities enhance teamwork","Learning & practising leads to improved memory, attention & executive functions"], a:3,
+   e:"Cognitive development relates to mental processes (memory, attention, executive function). The others describe emotional & social development."},
+  {n:6, topic:"Heredity", t:"Candice's mum and grandparents have ADHD. How will this influence Candice?",
+   o:["Decreased likelihood of being diagnosed with ADHD","Candice has a predisposition to developing ADHD","Candice will also be diagnosed with ADHD","Their diagnosis will not impact her likelihood"], a:1,
+   e:"A genetic predisposition raises the likelihood of inheriting a trait, but does not guarantee it."},
+  {n:7, topic:"Biopsychosocial", s:"Shad has high stress and low wellbeing.", t:"Which set of interventions most appropriately uses the biopsychosocial model (Biological / Psychological / Social)?",
+   o:["Enough sleep / Removing stigma / Seeing a psychologist","Healthy diet / Variety of coping strategies / Support from friends & family","Coping strategies / Support from friends & family / More exercise","More exercise / Removing stigma / Coping strategies"], a:1,
+   e:"Healthy diet = biological, coping strategies = psychological (emotional regulation), support from friends/family = social."},
+  {n:8, topic:"Ethics", s:"Dr Li wants approval for an experiment giving children iPads 5 hrs/day; he weighs risks against potential insight.", t:"The ethical concept being discussed here is:",
+   o:["Integrity","Non-maleficence","Beneficence","Respect"], a:2,
+   e:"Beneficence = maximising benefits while minimising risks/harms of a course of action."},
+  {n:9, topic:"Experimental design", t:"Which experimental design is Dr Li proposing to use?",
+   o:["Between-subjects design","Within-subjects design","Mixed design","Case study"], a:0,
+   e:"Different participants are in each condition (one group iPad, one group none) = between-subjects."},
+  {n:10, topic:"Development domains", t:"Which aspect of psychological development is Dr Li interested in (impact of screen time on IQ)?",
+   o:["Cognitive development","Emotional development","Social development","Biological development"], a:0,
+   e:"IQ relates to mental processes, which is cognitive development."},
+  {n:11, topic:"Variables", t:"Controlling which type of variable reduces the unwanted effect of variables other than the IV?",
+   o:["Dependent variables","Extraneous and confounding variables","External variables","Participant expectations"], a:1,
+   e:"Extraneous & confounding variables produce unwanted effects on the dependent variable."},
+  {n:12, topic:"Data types", t:"Which is NOT an example of quantitative data collection for emotional development?",
+   o:["Recording a description of a child's emotions throughout the day","Percentage of times a child seeks a parent for comfort","Observing the number of tantrums at childcare","Recording average time a child spends crying per day"], a:0,
+   e:"A written description is qualitative; the others are numerical (quantitative) measurements."},
+  {n:13, topic:"Piaget", t:"Which gives the correct order of Piaget's stages of cognitive development?",
+   o:["Preoperational; concrete operational; sensorimotor","Preoperational; sensorimotor; concrete operational","Sensorimotor; formal operational; concrete operational","Sensorimotor; preoperational; formal operational"], a:3,
+   e:"Order: sensorimotor → preoperational → concrete operational → formal operational."},
+  {n:14, topic:"Piaget", s:"Cheryl (3) sees a circle; the triangle faces Kaitlin. Asked 'What do I see?'", t:"Kaitlin was testing the presence/absence of:",
+   o:["reversibility","abstract thought","animism","egocentrism"], a:3,
+   e:"Egocentrism is the inability to see things from another's perspective (preoperational stage)."},
+  {n:15, topic:"Piaget", s:"Coins spread out (Y) vs row (X). Cheryl (3) vs Teddy (10).", t:"What would each child say?",
+   o:["Cheryl: X more than Y | Teddy: same","Cheryl: Y less than X | Teddy: same","Cheryl: X more than Y | Teddy: X more than Y","Cheryl: same | Teddy: same"], a:0,
+   e:"Cheryl (preoperational) lacks conservation so thinks spreading changes amount; Teddy (concrete operational) has conservation."},
+  {n:16, topic:"Attachment", s:"After Lucy leaves, Fifi is indifferent and unchanged on her return.", t:"Which attachment style is Fifi demonstrating?",
+   o:["Secure attachment","Disorganised attachment","Insecure avoidant attachment","Insecure anxious (resistant) attachment"], a:2,
+   e:"Insecure avoidant: infant avoids/is indifferent to the caregiver, showing little distress."},
+  {n:17, topic:"Sensitive/critical periods", s:"Julie learnt piano in primary school; Linda finds it harder as an adult.", t:"This suggests there is a ____ period for learning a musical instrument.",
+   o:["critical","sensitive","plastic","open"], a:1,
+   e:"A sensitive period is the optimal window for learning a skill most easily — it can still be learnt later, just harder."},
+  {n:18, topic:"Neuroplasticity", t:"In terms of neuroplasticity, why did Julie find it easier to learn piano than Linda?",
+   o:["Julie's brain is undergoing more synaptic pruning","Julie's brain has more capacity for adaptive plasticity","Julie's brain has more capacity for developmental plasticity","Julie's brain is undergoing less myelination"], a:2,
+   e:"Developmental plasticity (greatest in childhood) refers to changes from ageing/maturation, making early learning easier."},
+  {n:19, topic:"Typical/atypical", s:"Lively Gordon becomes reserved and withdrawn after his best friend dies.", t:"Friends/family would classify Gordon's shift as ____ for him.",
+   o:["atypical","typical","maladaptive","adaptive"], a:0,
+   e:"Atypical = unusual according to how the individual usually behaves (it deviates from his normal lively self)."},
+  {n:20, topic:"Criteria — atypical", s:"Jason wakes at 2am, can't resleep, feels anxious nightly.", t:"Which criterion is Jason most likely using to judge his own behaviour as atypical?",
+   o:["Statistical rarity","Personal distress","Social norms","Cultural perspectives"], a:1,
+   e:"Personal distress = an aversive emotional response; Jason feels anxious about not sleeping."},
+  {n:21, topic:"Criteria — atypical", t:"Which criterion are friends Miley & Sue most likely using to judge Jason's behaviour as atypical?",
+   o:["Statistical rarity","Personal distress","Social norms","Cultural perspectives"], a:0,
+   e:"They compare Jason to the average adult's sleep — that's statistical rarity (outside the normal statistical range)."},
+  {n:22, topic:"Support roles", t:"Jason was referred to someone who could prescribe anti-anxiety medication. Who is this most likely?",
+   o:["A psychologist","A psychiatrist","Either a psychologist or psychiatrist","A mental health worker"], a:1,
+   e:"Only a psychiatrist (a medical doctor) can prescribe medication for mental health issues."},
+  {n:23, topic:"Adaptive/maladaptive", t:"Which is an example of a maladaptive emotional response?",
+   o:["Expressing sadness and seeking support from friends","Engaging in physical exercise to cope with stress","Ignoring emotions and suppressing them without addressing the issue","Believing you will never succeed at anything"], a:2,
+   e:"Maladaptive emotional response = inability to effectively regulate/display emotions, e.g. suppressing them."},
+  {n:24, topic:"Neurodiversity", t:"Which best describes neurodiversity?",
+   o:["A neurological disorder with specific cognitive impairments","The idea there is only one 'normal' way for the brain to function","A treatment approach aiming to eliminate differences in brain function","Recognition & acceptance of natural variation in neurological traits"], a:3,
+   e:"Neurodiversity recognises & accepts natural variation in neurological development & functioning."},
+  {n:25, topic:"Labelling", t:"What is a disadvantage of labelling a person with a specific psychological disorder?",
+   o:["Improved access to effective treatment","Enhances communication with professionals","The label may be misunderstood by professionals","A label may influence the person's thoughts/feelings/behaviour in unhelpful ways"], a:3,
+   e:"A label can cause stigma and negatively influence the diagnosed person's own behaviour (self-fulfilling)."},
+  {n:26, topic:"Brain history", t:"Brain ablation as part of the first brain experiments was:",
+   o:["primarily focused on non-invasive methods","ethical as it avoided any potential harm to humans","helpful as it enabled inferences about the function of certain brain structures","helpful as it enabled deeper understanding of brain structures"], a:2,
+   e:"Ablation (surgical removal/destruction of tissue) let researchers infer the function of structures from what was lost."},
+  {n:27, topic:"Lobes & cortices", s:"Sara feels a cool breeze on her skin, then decides to put on a jacket.", t:"The breeze is processed in her ___ cortex; the decision is initiated in the ___ lobe.",
+   o:["Somatosensory; motor","Temporal; motor","Somatosensory; frontal","Prefrontal; somatosensory"], a:2,
+   e:"The somatosensory cortex processes skin sensations; the frontal lobe coordinates decisions/movement."},
+  {n:28, topic:"ABI", s:"After a bike accident, Maria's balance & coordination decline, then improve with rehab.", t:"Maria's ABI has affected her:",
+   o:["biological functioning","psychological functioning","social functioning","cognitive functioning"], a:0,
+   e:"Balance & coordination (motor) are biological functioning — observable changes in behaviour/organ function."},
+  {n:29, topic:"Brain structures", t:"Which part of the brain did Maria most likely injure?",
+   o:["Pons","Parietal lobe","Medulla","Cerebellum"], a:3,
+   e:"The cerebellum coordinates skeletal muscle movement, balance and coordination."},
+  {n:30, topic:"Neuroplasticity", t:"The improvement in Maria's motor skills is best explained by:",
+   o:["Adaptive plasticity","Developmental plasticity","Myelination","Synaptic pruning"], a:0,
+   e:"Adaptive plasticity = the brain's ability to restore functioning over time after injury."},
+  {n:31, topic:"Lobes", t:"Maria also damaged her occipital lobes. Which function is she most likely to have problems with?",
+   o:["Processing messages from skin receptors","Interpreting auditory information","Processing visual information","Recalling memories"], a:2,
+   e:"The occipital lobe is responsible for processing visual information."},
+  {n:32, topic:"Brain structures", t:"What structure enables communication between the left and right hemispheres?",
+   o:["Neocortex","Corpus callosum","Cerebrum","Cerebellum"], a:1,
+   e:"The corpus callosum is a bundle of nerve fibres connecting the two hemispheres."},
+  {n:33, topic:"Neuroplasticity", s:"Kyle had a hemispherectomy as a toddler and regained lost function with rehab.", t:"Which neuroplasticity process primarily underlies Kyle regaining function?",
+   o:["Sprouting","Rerouting","Synaptic pruning","Myelination"], a:1,
+   e:"Rerouting (adaptive plasticity) = a neuron forms a new connection with another undamaged neuron, bypassing damage."},
+  {n:34, topic:"Hemispheres", t:"Before surgery, mobility in the right side of Kyle's body was most likely controlled by:",
+   o:["the parietal lobe in his left hemisphere","the parietal lobe in his right hemisphere","the frontal lobe in his left hemisphere","the frontal lobe in his right hemisphere"], a:2,
+   e:"The left hemisphere controls the right side of the body; the frontal lobe coordinates voluntary movement."},
+  {n:35, topic:"Neuroimaging", t:"Which neuroimaging technique best determines how removing half the brain affects brain function?",
+   o:["Computerised Tomography (CT)","Magnetic resonance imaging (MRI)","Functional MRI (fMRI)","Electrical stimulation of the brain (ESB)"], a:2,
+   e:"fMRI is the only listed option that measures brain function (activity), not just structure."},
+  {n:36, topic:"Neuroplasticity", t:"Kyle's brain will have ____ plasticity than an adult.",
+   o:["more","less","about the same","the exact same"], a:0,
+   e:"Children have more plasticity than adults."},
+  {n:37, topic:"Hindbrain", t:"Two structures located within the hindbrain are the:",
+   o:["hypothalamus and cerebellum","hypothalamus and pons","reticular formation and thalamus","medulla and pons"], a:3,
+   e:"Medulla & pons are in the hindbrain. Hypothalamus & thalamus are forebrain; reticular formation spans mid/hindbrain."},
+  {n:38, topic:"Lobes", s:"Briony tests whether exercise enhances memory recall in adolescents.", t:"Which lobe would be most active during memory recall?",
+   o:["Occipital lobe","Parietal lobe","Frontal lobe","Temporal lobe"], a:3,
+   e:"The temporal lobe is responsible for processing memory."},
+  {n:39, topic:"Biopsychosocial", t:"By investigating exercise, Briony is studying the impact of which factor on memory recall?",
+   o:["Biological","Psychological","Social","Emotional"], a:0,
+   e:"Exercise is a biological factor — it affects the body's physiological function."},
+  {n:40, topic:"Variables", t:"Which is an appropriate IV and DV for the experiment?",
+   o:["IV: words recalled correctly | DV: whether they exercise","IV: type of exercise | DV: words recalled correctly","IV: whether participants exercise | DV: % of words recalled correctly","IV: % of words recalled | DV: amount of exercise"], a:2,
+   e:"IV = what is manipulated (whether they exercise); DV = what is measured (% words recalled)."},
+  {n:41, topic:"Sampling/allocation", t:"Briony drew names from a box to sort participants into two groups. This method was:",
+   o:["random sampling","convenience sampling","random allocation","non-random allocation"], a:2,
+   e:"Random allocation = randomly assigning already-selected participants to control/experimental groups."},
+  {n:42, topic:"Reliability", t:"Briony repeated the experiment with a different group and got very similar results. This demonstrates:",
+   o:["internal validity","high accuracy","repeatability","reproducibility"], a:3,
+   e:"Reproducibility = same results when repeated under different conditions (here, a different group)."},
+  {n:43, topic:"Ethics", t:"Briony altered her data to fit her hypothesis. Which ethical concept is she violating?",
+   o:["Non-maleficence","Integrity","Respect","Justice"], a:1,
+   e:"Integrity = honest searching for & reporting of results, favourable or not. Falsifying data violates it."},
+  {n:44, topic:"ABI / stroke", s:"Simran's grandfather has memory & focus difficulties after a stroke.", t:"Which best describes a stroke?",
+   o:["A sudden interruption of blood supply to the brain, causing cell damage","A brain injury from an external force to the skull","A concussion where the brain bounces within the skull","A disorder of unprovoked seizures"], a:0,
+   e:"A stroke = a sudden interruption of blood supply to the brain, leading to cell damage."},
+  {n:45, topic:"ABI", t:"The grandfather's memory & focus symptoms are an impairment of:",
+   o:["Biological functioning","Psychological functioning","Social functioning","Emotional functioning"], a:1,
+   e:"Memory and focus are cognitive processes, which fall under psychological functioning."},
+  {n:46, topic:"Data types", s:"Researchers use MRI to compare brain-structure volume between contact-sport players and controls.", t:"What type of data are they collecting?",
+   o:["Quantitative and subjective","Qualitative and subjective","Quantitative and objective","Qualitative and objective"], a:2,
+   e:"Volume is a numerical measurement (quantitative) not based on opinion (objective)."},
+  {n:47, topic:"Neuroimaging", t:"Which best describes the neuroimaging technique used (MRI)?",
+   o:["Uses X-rays to visualise internal structures","Measures electrical activity in the brain","Captures real-time images of blood flow","Uses strong magnetic fields & radio waves for detailed images of structures"], a:3,
+   e:"MRI uses strong magnetic fields & radio waves to produce detailed 2D/3D structural images."},
+  {n:48, topic:"CTE", t:"What is the relationship between playing contact sport and CTE?",
+   o:["More likely to experience concussions, which increases the chance of developing CTE","More likely to experience concussions and will eventually develop CTE","More likely to have motor difficulties in old age which causes CTE","There is no relationship"], a:0,
+   e:"Increased concussions from contact sport raise the likelihood of developing CTE (it increases chance, not certainty)."},
+  {n:49, topic:"Population & sample", s:"Dr Schulz recruits 24 Australian past rugby players (responded to an ad) to study CTE onset.", t:"The population and sample, respectively, are:",
+   o:["Individuals with CTE; 24 Australian past rugby players","24 Australian past rugby players; individuals with CTE","Rugby players; individuals with CTE","Rugby players; 24 Australian past rugby players"], a:3,
+   e:"Population = who you generalise to (rugby players); sample = the participants actually used (the 24)."},
+  {n:50, topic:"CTE / biopsychosocial", t:"Which correctly classifies CTE symptoms as Biological / Psychological / Social?",
+   o:["Difficulty with balance | Memory loss | Difficulty controlling impulsive & erratic behaviour","Atrophy of the brain | Impulsive behaviour | Frequent mood swings","Difficulty thinking | Difficulties communicating | Personality change","Atrophy of the brain | Difficulty with balance | Memory loss"], a:0,
+   e:"Biological = balance (motor/behaviour), Psychological = memory (cognition), Social = controlling behaviour around others."},
+];
+
+// ===== Short answer data =====
+const SHORT = [
+ {q:"Q1 (5 marks)", marks:"5",
+  prompt:"Trang is a talented artist exhibited internationally since 17. Explain how one hereditary and one environmental factor may have interacted to influence the development of Trang's artistic talent.",
+  model:"One hereditary factor is the genes Trang inherited from her parents — if her parents have artistic talent, they may have passed on genes giving Trang artistic ability. One environmental factor is her participation in extracurricular creative activities — more time and training in art enhanced her abilities. The combination of her genes (heredity) and her environmental experiences (opportunities to be artistic) interacted to shape her talent.",
+  crit:["Identify a hereditary factor (1)","Explain how it influenced her talent (1)","Identify an environmental factor (1)","Explain how it influenced her talent (1)","Describe how the interaction of genes & environment contributed (1)"]},
+
+ {q:"Q2 (8 marks)", marks:"8",
+  prompt:"Hinata cries inconsolably when Mai leaves on her first school day and won't calm even when Mai returns. (a) Describe the attachment style [2]. (b) Identify the aspect of psychological development attachment relates to [1]. (c) Outline behaviours a securely-attached older sister would show [2]. (d) Using the maladaptive behaviour criterion, explain whether Hinata's behaviour is atypical [2]. (e) Describe a limitation of the maladaptive behaviour criterion [1].",
+  model:"(a) Insecure-anxious (resistant): Hinata becomes very upset when her mother leaves but rejects her and cannot be comforted on return.\n(b) Emotional development.\n(c) The sister would be interested in exploring the classroom while her mother is present, show only slight distress when her mother leaves, and be enthusiastic to see her mother at pick-up.\n(d) If a behaviour impairs an individual's ability to meet the changing demands of everyday life it is maladaptive and atypical. Hinata's distress whenever her mother leaves negatively affects her ability to adjust to school, so it is atypical and causes her distress.\n(e) The degree to which a behaviour is adaptive/maladaptive is hard to objectively quantify — it is subjective/opinion-based (or: it can depend on the situation/culture).",
+  crit:["(a) Identify insecure-anxious (resistant) (1) + describe re Hinata (1)","(b) Emotional development (1)","(c) Exploring new environment (1) + slight distress OR enthusiasm on return (1)","(d) Define maladaptive→atypical (1) + apply to Hinata (1)","(e) State a valid limitation (1)"]},
+
+ {q:"Q3 (5 marks)", marks:"5",
+  prompt:"Dr Oetken tests when 'conservation of volume' is achieved in modern children. (a) Describe how she could test understanding of conservation of volume [3]. (b) According to Piaget, at which age group should it start [1]? (c) Identify the stage of cognitive development for the conservation accomplishment [1].",
+  model:"(a) Present a fixed quantity of liquid in one glass, then pour it into a glass of a different shape, and ask participants how the amounts compare. Participants who understand conservation will say the two containers hold the same volume.\n(b) Ages 7–8.\n(c) Concrete operational.",
+  crit:["(a) Pour liquid into a differently-shaped glass (1) + ask them to compare amounts (1) + describe response showing conservation (1)","(b) Correct age group 7–8 (1)","(c) Concrete operational (1)"]},
+
+ {q:"Q4 (2 marks)", marks:"2",
+  prompt:"A songbird separated from its parents early in development could never learn to sing to communicate. Explain why the bird was never able to develop communication skills.",
+  model:"The bird missed the critical period of development for this skill. A critical period is a developmental window in which a specific function or skill must be learnt; missing this window means the bird can never learn to sing in a way that lets it communicate with other birds.",
+  crit:["Identify the bird missed a critical period (1)","Explain what a critical period is, applied to the scenario (1)"]},
+
+ {q:"Q5 (8 marks)", marks:"8",
+  prompt:"Rana is overwhelmed, has panic attacks, withdraws from family/friends, then seeks help. (a) Outline how the biopsychosocial model explains Rana's wellbeing [2]. (b) Differentiate adaptive vs maladaptive behaviour with an example of each from Rana [4]. (c) Differentiate the role of a psychologist vs a mental health support worker [2].",
+  model:"(a) Rana's wellbeing is influenced by the interaction of biological, psychological and social factors. The biopsychosocial model is a holistic approach recognising development & wellbeing result from the combination of all three.\n(b) Adaptive behaviour lets a person adjust to their environment appropriately and function effectively, whereas maladaptive behaviour inhibits appropriate adjustment and effective functioning. Adaptive example: Rana sought help to cope. Maladaptive example: she withdrew from family and friends.\n(c) A psychologist may provide Rana with talk therapy/counselling and a diagnosis, whereas a mental health support worker may not — instead helping her connect with the community and manage daily activities.",
+  crit:["(a) Holistic / all three interact (1) + identify bio, psych & social factors (1)","(b) Explain adaptive (1) + explain maladaptive (1) + adaptive example (1) + maladaptive example (1). Must compare for full marks","(c) State a difference in role (1) + use comparative language e.g. 'whereas' (1)"]},
+
+ {q:"Q6 (2 marks)", marks:"2",
+  prompt:"Kristy was diagnosed with ADHD. According to neurodiversity, why would she be considered to have a normal variation in brain development?",
+  model:"Neurodiversity refers to variations in neurological development and functioning within and between groups of people; this approach suggests neurological conditions such as ADHD are the result of normal variations in the human genome. Therefore Kristy's ADHD diagnosis can be understood as a normal variation in brain development.",
+  crit:["Explain neurodiversity = result of normal variations in the human genome (1)","Explain how an ADHD diagnosis is understood as a normal variation of brain development (1)"]},
+
+ {q:"Q7 (2 marks)", marks:"2",
+  prompt:"Describe two ways in which neuroimaging has enhanced our understanding of the brain.",
+  model:"Any two of: provided highly detailed images of the brain functioning while active; produced highly detailed images of brain structure; allowed use of living human participants instead of relying on animal studies; can track participant brain changes over time in research; is a non-invasive method to study the brain.",
+  crit:["Identify two valid ways (1 mark each)"]},
+
+ {q:"Q8 (2 marks)", marks:"2",
+  prompt:"Identify the early approach to understanding the brain described: (i) the study of the relationship between the skull's surface features and personality/behaviour; (ii) the question of whether mind and body are distinct entities or the same thing.",
+  model:"(i) Phrenology. (ii) The mind–body problem.",
+  crit:["Identify phrenology (1)","Identify the mind–body problem (1)"]},
+
+ {q:"Q9 (4 marks)", marks:"4",
+  prompt:"Jun is a swimmer, very aware of his movements, breathing & heart rate. Identify two hindbrain structures involved when he is competing and explain their role.",
+  model:"Any two of: Cerebellum — coordinates and carries out smooth voluntary movements of his swimming strokes. Medulla — carries out vital functions of breathing and heartbeat that keep him alive. Pons — helps control breathing / relays information between hindbrain structures and the cerebral cortex while swimming.",
+  crit:["Identify two hindbrain structures: cerebellum, medulla or pons (2)","Explain how two of the structures help Jun while swimming (2)"]},
+
+ {q:"Q10 (4 marks)", marks:"4",
+  prompt:"Complete the table — lobe and hemisphere responsible for: (i) using the LEFT hand to catch a ball; (ii) feeling a mosquito land on the RIGHT leg.",
+  model:"(i) Using the left hand to catch a ball → Frontal lobe, Right hemisphere.\n(ii) Feeling a mosquito on the right leg → Parietal lobe, Left hemisphere.\n(Remember: each hemisphere controls/receives from the opposite side of the body.)",
+  crit:["Correct hemispheres for both (2)","Correct lobes for both (2)"]},
+
+ {q:"Q11 (5 marks)", marks:"5",
+  prompt:"After a TBI & operation, sociable Carl became withdrawn and shy. (a) Suggest the lobe and primary cortex injured [2]. (b) Provide another symptom Carl might experience [1]. (c) Identify & describe a neuroimaging technique to determine the injury's impact on structure & function [2].",
+  model:"(a) Carl injured his prefrontal cortex in the frontal lobe.\n(b) Any of: poor decision-making, impaired planning, executive function, problem-solving, logic/reasoning or judgement.\n(c) fMRI — a technique that uses magnetic fields to take 2D/3D images of the brain and record activity levels. (OR PET — uses a scanner to take coloured images showing functional activity by tracing a radioactive substance.)",
+  crit:["(a) Prefrontal cortex (1) + frontal lobe (1)","(b) A valid prefrontal symptom (1)","(c) Identify fMRI or PET (1) + describe it (1)"]},
+
+ {q:"Q12 (4 marks)", marks:"4",
+  prompt:"Dr Sacks conducts case studies of patients with rare disorders. (a) Describe how patients might take part in a case study [2]. (b) Outline one advantage and one limitation of this methodology [2].",
+  model:"(a) Dr Sacks uses a patient for an in-depth investigation, collecting quantitative and qualitative data via self-reports or interviews about their symptoms or medical history.\n(b) Advantage: provides rich, detailed qualitative data (or: allows study of phenomena that would be unethical/impossible to set up as a controlled experiment). Limitation: a single person/small group cannot represent a population, so results cannot be generalised (or: results cannot be tested for reliability; time-consuming).",
+  crit:["(a) Describe an in-depth investigation (1) + how the participant contributes data (1)","(b) An advantage (1) + a limitation (1)"]},
+
+ {q:"Q13 (2 marks)", marks:"2",
+  prompt:"Sheryl quit piano and now can't play, but is a talented painter. (a) Explain the role of synaptic pruning in her inability to play piano [1]. (b) Explain why this might be a necessary process for her brain development [1].",
+  model:"(a) When Sheryl stopped playing piano, the synapses involved in playing were eliminated through synaptic pruning, contributing to her inability to play as an adult.\n(b) Synaptic pruning frees up space in the brain to strengthen frequently-used synapses, allowing Sheryl to become better at painting instead of piano.",
+  crit:["(a) Explain pruning removed unused piano synapses (1)","(b) Explain pruning frees space & strengthens used synapses (1)"]},
+
+ {q:"Q14 (2 marks)", marks:"2",
+  prompt:"Jai knocked himself unconscious skiing — his first head injury. His sister worries he has CTE. Predict the likelihood Jai is suffering from CTE and justify your response.",
+  model:"It is unlikely that Jai is suffering from CTE, as CTE is a progressive brain disease associated with repeated head injuries and concussions, whereas Jai has only experienced one head injury.",
+  crit:["State Jai is unlikely to have CTE (1)","Justify that CTE requires multiple/repeated head injuries (1)"]},
+
+ {q:"Q15 (15 marks)", marks:"15",
+  prompt:"Dr Kramer tests mindfulness on memory after TBI. 12 hospital volunteers randomly assigned to Group A (mindfulness, avg 9 correct) and Group B (control, avg 6). (a) Graph the data [3]. (b) Write an appropriate hypothesis [3]. (c) With reference to sampling method & sample size, explain whether the sample is representative [3]. (d) Identify the experimental design [1]. (e) Outline what Dr Kramer must do to obtain informed consent [2]. (f) Evaluate whether 'mindfulness improves memory after TBI' is an appropriate conclusion [3].",
+  model:"(a) Draw a BAR chart. x-axis = 'Experimental condition' with 'mindfulness condition' and 'control condition' bars labelled; y-axis = memory/correct-answers score with a 0–10 scale. Plot Group A = 9, Group B = 6. Include a title.\n(b) It is hypothesised that adults who had recently suffered memory loss from a head injury will score higher on a memory test after completing mindfulness training than those who do not complete mindfulness training.\n(c) The sample is not representative. A sample size of twelve is too small to represent all adults with brain injury and memory loss, and the sampling method (volunteers) does not give everyone in the population an equal chance of selection, so the sample is biased.\n(d) Between-subjects design.\n(e) Dr Kramer must inform participants of the nature, purpose and any potential risks of the experiment, and participants must then provide written consent.\n(f) The conclusion is not appropriate. It lacks external validity due to the small sample size. It also lacks internal validity because participants had no pre-test of memory, so we cannot tell whether mindfulness improved memory or whether the experimental group already had superior memory.",
+  crit:["(a) Accurate bar chart (1) + y-axis labelled with 0–10 scale (1) + x-axis labelled with both bars (1)","(b) Both IV conditions identified (1) + directional IV→DV statement (1) [3 marks total incl. clarity]","(c) Not representative (1) + sample size too small (1) + sampling produces bias (1)","(d) Between-subjects design (1)","(e) Nature, purpose & risks provided (1) + written consent (1)","(f) Not appropriate (1) + lacks external validity (1) + lacks internal validity (1)"]},
+];
+
+// ===== Glossary =====
+const GLOSSARY = [
+ ["Adaptive behaviour","Behaviour allowing a person to adjust to their environment appropriately and function effectively."],
+ ["Adaptive plasticity","The brain's ability to restore adequate functioning over time after injury (e.g. rerouting, sprouting)."],
+ ["Animism","Belief that inanimate objects are alive — feature of Piaget's preoperational stage."],
+ ["Atypical behaviour","Behaviour that is unusual/unnatural relative to how an individual usually behaves or to the norm."],
+ ["Beneficence","Ethical concept: maximising benefits while minimising risks/harms of research."],
+ ["Between-subjects design","Different participants in each condition; each completes only one condition."],
+ ["Biopsychosocial model","Holistic model where wellbeing/development arises from interacting biological, psychological & social factors."],
+ ["Brain ablation","Surgical removal/destruction of brain tissue; used historically to infer structure function."],
+ ["Cerebellum","Hindbrain structure coordinating smooth voluntary movement, balance and posture."],
+ ["Cerebral cortex","Outer layer of the cerebrum responsible for higher-order mental processes."],
+ ["Concrete operational","Piaget stage (7–12): conservation and reversibility; logical thought about concrete objects."],
+ ["Confounding variable","An extraneous variable that has systematically affected the DV, confusing results."],
+ ["Conservation","Understanding that quantity stays the same despite changes in appearance (concrete operational)."],
+ ["Contralateral","Each hemisphere controls/receives sensation from the opposite side of the body."],
+ ["Convenience sampling","Selecting readily available participants; tends to be biased."],
+ ["Corpus callosum","Bundle of nerve fibres connecting and enabling communication between the two hemispheres."],
+ ["Critical period","Narrow, rigid window in which a skill MUST be learnt or it may never develop."],
+ ["CTE","Chronic Traumatic Encephalopathy — progressive, fatal brain disease from repeated head injuries; tau build-up & atrophy."],
+ ["Dependent variable","The variable that is measured in an experiment."],
+ ["Developmental plasticity","Brain changes due to ageing and maturation; greatest in childhood."],
+ ["Egocentrism","Inability to see things from another's perspective (preoperational stage)."],
+ ["Emotional development","Changes in how a person experiences, expresses and regulates emotions over the lifespan."],
+ ["Extraneous variable","Any variable other than the IV that may affect the DV; should be controlled."],
+ ["fMRI","Functional MRI — captures real-time brain activity/blood flow; shows function."],
+ ["Formal operational","Piaget stage (12+): abstract & hypothetical reasoning."],
+ ["Frontal lobe","Lobe for voluntary movement (motor cortex), planning, reasoning, personality (prefrontal cortex)."],
+ ["Heredity","Genetic transmission of characteristics from parents to offspring (nature)."],
+ ["Hindbrain","Region containing the cerebellum, medulla and pons."],
+ ["Hypothalamus","Forebrain structure regulating hormone release, hunger, thirst and body temperature."],
+ ["Informed consent","Participants are told the nature, purpose & risks, then give written consent."],
+ ["Insecure avoidant","Attachment style: infant indifferent/avoids contact; little distress when caregiver leaves."],
+ ["Insecure anxious (resistant)","Attachment style: very distressed on separation but cannot be comforted on return."],
+ ["Integrity","Ethical concept: honest searching for & reporting of results (no falsifying data)."],
+ ["Independent variable","The variable the experimenter manipulates."],
+ ["Internal validity","Extent to which a study measured what it intended to, free of confounds."],
+ ["External validity","Extent to which results can be generalised beyond the study."],
+ ["Justice","Ethical concept: fair, non-discriminatory treatment and fair distribution of benefits/burdens."],
+ ["Maladaptive behaviour","Behaviour that impairs a person's ability to meet everyday demands / function effectively."],
+ ["Medulla","Hindbrain structure controlling vital autonomic functions — breathing and heartbeat."],
+ ["Mind–body problem","The question of whether mind and body are separate entities or one and the same."],
+ ["MRI","Magnetic Resonance Imaging — magnetic fields & radio waves give detailed structural images."],
+ ["Myelination","Formation of the myelin sheath, speeding neural transmission."],
+ ["Neurodiversity","Recognition & acceptance of natural variation in neurological development & functioning."],
+ ["Neurotypical","Thinking/behaving in ways considered standard or expected for most people."],
+ ["Non-maleficence","Ethical concept: avoiding/ minimising harm; harm must not outweigh benefits."],
+ ["Object permanence","Knowing objects still exist when out of sight — develops in the sensorimotor stage."],
+ ["Occipital lobe","Lobe responsible for processing visual information."],
+ ["Operationalisation","Defining variables in terms of how they are manipulated or measured."],
+ ["Parietal lobe","Lobe processing touch/temperature/pain (somatosensory cortex) and spatial awareness."],
+ ["Personal distress","Criterion: behaviour is atypical if it causes the individual aversive emotional distress."],
+ ["PET","Positron Emission Tomography — coloured images of functional activity via a radioactive tracer."],
+ ["Phrenology","Discredited study linking skull bumps to personality/behaviour."],
+ ["Pons","Hindbrain structure involved in sleep, breathing & relaying signals to the cortex."],
+ ["Preoperational","Piaget stage (2–7): egocentrism & animism; lacks conservation."],
+ ["Psychiatrist","Medical doctor who diagnoses, treats and can prescribe medication."],
+ ["Psychologist","Professional who assesses, diagnoses & treats via talk therapy; cannot prescribe medication."],
+ ["Random allocation","Randomly assigning selected participants to experimental/control groups."],
+ ["Random sampling","Every member of the population has an equal chance of being selected."],
+ ["Repeatability","Same results when a study is repeated under the same conditions by the same researcher."],
+ ["Reproducibility","Same results when repeated under different conditions or by other researchers."],
+ ["Rerouting","Adaptive-plasticity process: a neuron forms a new connection with an undamaged neuron."],
+ ["Respect","Ethical concept: regard for participants' welfare, beliefs, rights and autonomy."],
+ ["Reticular formation","Mid/hindbrain network regulating arousal, alertness and sleep/wake."],
+ ["Secure attachment","Explores with caregiver present, mild distress on leaving, easily comforted on return."],
+ ["Sensitive period","Optimal window when a skill is learnt most easily; can still be learnt later, just harder."],
+ ["Sensorimotor","Piaget stage (0–2): learning through senses & movement; object permanence."],
+ ["Social norms","Criterion: behaviour atypical if it violates a society/culture's unwritten rules."],
+ ["Sprouting","Plasticity process: undamaged neurons grow new branches to form connections."],
+ ["Statistical rarity","Criterion: behaviour atypical if it lies outside the normal statistical range."],
+ ["Stroke","Sudden interruption of blood supply to the brain, leading to cell damage."],
+ ["Synaptic pruning","Elimination of weak/unused synapses to make the brain more efficient."],
+ ["Temporal lobe","Lobe for hearing (auditory cortex), language and memory processing."],
+ ["Thalamus","Forebrain structure that filters & relays sensory information (except smell)."],
+ ["Within-subjects design","Same participants complete all experimental conditions."],
+];
+
+</script>
+<script>
+// ---------- Tab navigation ----------
+const tabs = document.getElementById('tabs');
+const views = document.querySelectorAll('section.view');
+tabs.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-view]');
+  if (!btn) return;
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  views.forEach(v => v.classList.toggle('active', v.id === btn.dataset.view));
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// ---------- Countdown ----------
+(function(){
+  // Exam is "in 2 days" relative to today. Show a friendly label.
+  const el = document.getElementById('countdown');
+  const exam = new Date(); exam.setDate(exam.getDate() + 2); exam.setHours(9,0,0,0);
+  function tick(){
+    const ms = exam - new Date();
+    if (ms <= 0){ el.textContent = "Exam time — you've got this!"; return; }
+    const d = Math.floor(ms/86400000);
+    const h = Math.floor(ms%86400000/3600000);
+    el.textContent = `⏳ ~${d}d ${h}h until exam`;
+  }
+  tick(); setInterval(tick, 60000);
+})();
+
+// ---------- Quiz ----------
+const LETTERS = ['A','B','C','D'];
+let qi = 0;
+const answered = new Array(QUESTIONS.length).fill(null); // stores chosen index
+const mount = document.getElementById('quizMount');
+const jump = document.getElementById('qjump');
+document.getElementById('qtotal').textContent = QUESTIONS.length;
+
+function renderQuiz(){
+  const q = QUESTIONS[qi];
+  const chosen = answered[qi];
+  const done = chosen !== null;
+  let html = `<div class="q-card">
+    <div class="q-meta">Question ${q.n} of ${QUESTIONS.length} · ${q.topic}</div>`;
+  if (q.s) html += `<div class="q-scenario">${q.s}</div>`;
+  html += `<div class="q-text">${q.t}</div><div class="opts">`;
+  q.o.forEach((opt, i) => {
+    let cls = 'opt';
+    if (done){
+      if (i === q.a) cls += ' correct';
+      else if (i === chosen) cls += ' wrong';
+    }
+    html += `<button class="${cls}" data-i="${i}" ${done?'disabled':''}>
+      <span class="letter">${LETTERS[i]}</span><span>${opt}</span></button>`;
+  });
+  html += `</div><div class="explain ${done?'show':''}">
+    <b>${done ? (chosen===q.a?'Correct ✓':'Answer: '+LETTERS[q.a]) : ''}</b> ${done?('— '+q.e):''}
+  </div></div>`;
+  mount.innerHTML = html;
+
+  if (!done){
+    mount.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      answered[qi] = parseInt(b.dataset.i, 10);
+      renderQuiz(); updateProgress();
+    }));
+  }
+  document.getElementById('prevQ').disabled = qi === 0;
+  document.getElementById('nextQ').disabled = qi === QUESTIONS.length - 1;
+  renderJump();
+}
+
+function renderJump(){
+  jump.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const b = document.createElement('button');
+    b.textContent = q.n;
+    if (i === qi) b.classList.add('cur');
+    if (answered[i] !== null){
+      b.classList.add('done', answered[i] === q.a ? 'ok' : 'no');
+    }
+    b.addEventListener('click', () => { qi = i; renderQuiz(); });
+    jump.appendChild(b);
+  });
+}
+
+function updateProgress(){
+  const ansCount = answered.filter(a => a !== null).length;
+  const score = answered.reduce((s,a,i)=> s + (a===QUESTIONS[i].a?1:0), 0);
+  document.getElementById('qscore').textContent = score;
+  document.getElementById('qprog').style.width = (ansCount/QUESTIONS.length*100)+'%';
+}
+
+document.getElementById('prevQ').addEventListener('click', ()=>{ if(qi>0){qi--; renderQuiz();}});
+document.getElementById('nextQ').addEventListener('click', ()=>{ if(qi<QUESTIONS.length-1){qi++; renderQuiz();}});
+document.getElementById('resetQuiz').addEventListener('click', ()=>{
+  answered.fill(null); qi = 0; renderQuiz(); updateProgress();
+});
+renderQuiz(); updateProgress();
+
+// ---------- Short answer ----------
+const saMount = document.getElementById('saMount');
+SHORT.forEach((item, idx) => {
+  const div = document.createElement('div');
+  div.className = 'sa';
+  const critHtml = item.crit.map(c => `<li>${c}</li>`).join('');
+  div.innerHTML = `
+    <span class="marks">${item.marks} marks</span>
+    <div class="qtitle">${item.q}</div>
+    <div class="prompt">${item.prompt}</div>
+    <button class="btn ghost reveal-btn" data-i="${idx}">Reveal model answer</button>
+    <div class="answer" id="ans-${idx}">
+      <h4>Model answer</h4>
+      <div>${item.model.replace(/\n/g,'<br>')}</div>
+      <div class="crit"><h4>Marking criteria</h4><ul>${critHtml}</ul></div>
+    </div>`;
+  saMount.appendChild(div);
+});
+saMount.addEventListener('click', e => {
+  const btn = e.target.closest('.reveal-btn');
+  if (!btn) return;
+  const ans = document.getElementById('ans-'+btn.dataset.i);
+  const show = ans.classList.toggle('show');
+  btn.textContent = show ? 'Hide model answer' : 'Reveal model answer';
+});
+document.getElementById('toggleAll').addEventListener('click', ()=>{
+  const anyHidden = [...saMount.querySelectorAll('.answer')].some(a => !a.classList.contains('show'));
+  saMount.querySelectorAll('.answer').forEach(a => a.classList.toggle('show', anyHidden));
+  saMount.querySelectorAll('.reveal-btn').forEach(b => b.textContent = anyHidden ? 'Hide model answer' : 'Reveal model answer');
+});
+
+// ---------- Glossary ----------
+const glossMount = document.getElementById('glossMount');
+const sorted = [...GLOSSARY].sort((a,b)=> a[0].localeCompare(b[0]));
+function renderGloss(filter=''){
+  const f = filter.trim().toLowerCase();
+  const items = sorted.filter(([t,d]) => !f || t.toLowerCase().includes(f) || d.toLowerCase().includes(f));
+  glossMount.innerHTML = items.length
+    ? items.map(([t,d]) => `<div class="gloss-item"><span class="term">${t}</span> — ${d}</div>`).join('')
+    : `<p class="muted">No terms match "${filter}".</p>`;
+}
+renderGloss();
+document.getElementById('glossSearch').addEventListener('input', e => renderGloss(e.target.value));
+
+</script>
+</body>
+</html>
